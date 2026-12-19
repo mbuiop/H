@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-<head>
+<head><style>body>.wrap,body>#nav,body>#tools{visibility:hidden!important}</style><script>if(window.top!==window)document.documentElement.classList.add('emb')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
@@ -1294,20 +1294,7 @@ function tune(st){
    ====================================================================== */
 const UNIVERSE=['BTC', 'ETH', 'BNB', 'SOL', 'XRP', 'ADA', 'DOGE', 'AVAX', 'TRX', 'LINK', 'DOT', 'LTC', 'BCH', 'ATOM', 'UNI', 'NEAR', 'APT', 'ARB', 'OP', 'FIL', 'INJ', 'SUI', 'AAVE', 'ETC', 'XLM', 'HBAR', 'ICP', 'ALGO', 'FET', 'SEI', 'TIA', 'PEPE', 'SHIB', 'TON', 'ENA', 'WLD', 'STX', 'LDO', 'IMX', 'GRT', 'VET', 'MKR', 'CRV', 'RENDER', 'ONDO', 'WIF', 'JUP', 'TAO', 'RUNE', 'SAND', 'MANA', 'AXS', 'GALA', 'CHZ', 'FLOW', 'THETA', 'XTZ', 'KAVA', 'EGLD', 'NEO', 'QNT', 'SNX', 'COMP', '1INCH', 'YFI', 'SUSHI', 'ZEC', 'DASH', 'ZIL', 'ENJ', 'BAT', 'ONE', 'IOTA', 'CAKE', 'DYDX', 'GMX', 'PENDLE', 'JTO', 'PYTH', 'STRK', 'MANTA', 'ALT', 'DYM', 'ARKM', 'AR', 'BLUR', 'BONK', 'FLOKI', 'ORDI', 'TRB', 'ZRO', 'ETHFI', 'W', 'OM', 'KSM', 'MINA', 'ROSE', 'CFX', 'WOO', 'LRC', 'ANKR', 'CELO', 'API3', 'BAND', 'SKL', 'GLM', 'RVN', 'ICX', 'QTUM', 'ZRX', 'LPT', 'MASK', 'SSV', 'RSR', 'JASMY', 'PEOPLE', 'AEVO', 'BOME', 'NOT', 'IO', 'ZK', 'TNSR', 'SAGA', 'PIXEL', 'PORTAL', 'ACE', 'NEXO', 'KAS', 'CKB', 'TWT', 'COTI', 'HOT', 'ENS', 'APE', 'GMT', '1000SATS', 'CTSI', 'MEME', 'ID'];
 
-/* ======================================================================
-   📣 پیام همگانی (مخصوص مدیر): پیام‌ها را فقط همین‌جا ویرایش کن و فایل را دوباره آپلود کن.
-   enabled:  true/false  — روشن یا خاموش‌کردن کل پیام‌ها
-   mode:     'rotate' = هر everyHours ساعت یکی از پیام‌های معمولی (به ترتیب) | 'all' = همهٔ پیام‌های فعال با هم
-   startAt:  شروع چرخش پیام‌ها (UTC)
-   هر پیام این فیلدها را دارد (به‌جز title و text بقیه اختیاری‌اند):
-     title / text  عنوان و متن (متن می‌تواند HTML ساده داشته باشد)
-     type          'info' آبی | 'warn' زرد | 'success' سبز | 'promo' بنفش
-     link, linkText لینک دکمه‌دار (مثلاً کانال تلگرام)
-     pin:true      همیشه نمایش داده می‌شود و کاربر نمی‌تواند ببندد
-     from / to     بازهٔ نمایش (UTC) مثل '2026-11-01T00:00:00Z'
-     off:true      پیام را بدون پاک‌کردن غیرفعال می‌کند
-     id            شناسهٔ دلخواه؛ اگر متن را عوض کردی و می‌خواهی دوباره به همه نشان داده شود، id جدید بده
-   ====================================================================== */
+
 const BROADCAST={
   enabled:true,
   mode:'rotate',
@@ -1404,10 +1391,7 @@ const FUND={};async function fundAt(sym,T){if(!FUND[sym])FUND[sym]=jget(`https:/
 const sleep0=()=>new Promise(r=>setTimeout(r,0));
 async function pool(items,n,fn){let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<items.length){const it=items[i++];await fn(it);}}));}
 
-/* ======================================================================
-   هر دوره از ساعت‌های ثابت جهانی شروع می‌شود، پس همهٔ کاربران یک تحلیل را از یک لحظه می‌گیرند.
-   یادگیری: چند دورهٔ قبل از همان لحظه دوباره بازسازی می‌شود و نتیجهٔ سیگنال‌ها وزن‌ها را اصلاح می‌کند.
-   ====================================================================== */
+
 const newLState=()=>({w:{},fxw:{},params:{...DEFAULT_PARAMS,tpR:[...DEFAULT_PARAMS.tpR]},stats:{band:{},sym:{},rd:{},dir:{},fac:{}},signals:[],tuneLog:[]});
 
 function sim(s,K,upTo){
@@ -1643,11 +1627,7 @@ function secHTML0(i){
     kv('استوکاستیک',`K ${f.stoch.k.toFixed(1)} / D ${f.stoch.d.toFixed(1)}`)+kv('MACD',f.macd.cross==='up'?'کراس صعودی':f.macd.cross==='down'?'کراس نزولی':(f.macd.pos?'بالای سیگنال':'زیر سیگنال'),f.macd.pos?'up':'dn')+
     kv('ROC(14)',sgn(f.roc,2)+'٪',tone(f.roc))+kv('ADX(14)',`${ad.toFixed(1)} (${ad>=25?'روند قوی':ad>=18?'روند متوسط':'بدون روند'})`);
 }
-/* ---------------- فیوچرز دمو (شبیه USDT-M باینس) ----------------
-   ● سفارش مارکت و لیمیت، اهرم ۱ تا ۱۲۵ (BTC ‏۱۲۵، ETH ‏۱۰۰، بقیه ۵۰)، مارجین ایزوله و کراس
-   ● حالت یک‌طرفه (One-way): سفارش مخالف پوزیشن را کم می‌کند، می‌بندد یا برعکس می‌کند
-   ● قیمت لیکوئید، کارمزد تیکر ۰٫۰۵٪ و میکر ۰٫۰۲٪، TP/SL روی پوزیشن
-   ● قیمت‌ها زنده‌اند؛ اگر صفحه بسته بود، با کندل‌های ۱۵ دقیقه جبران می‌شود */
+
 const FK='radar.fut1',F_FEE_T=.0005,F_FEE_M=.0002,F_START=10000,MAXL={BTC:125,ETH:100};
 const maxLev=sym=>MAXL[sym]||50;
 let F={start:F_START,wallet:F_START,pos:[],orders:[],hist:[],cfg:{},seq:0,fees:0,realized:0};
@@ -3993,13 +3973,7 @@ E.reg({id:'news',title:'اخبار خودکار',tabs:[
 
 </script>
 <script>
-/* ======================================================================
-   🎛️ تحلیل شخصی + 💼 پرتفوی
-   - انتخاب دلخواه اندیکاتورها و وزن‌دهی (اندیکاتور، گروه، تایم‌فریم)
-   - چند پروفایل ذخیره‌شده، تحلیل تک‌ارز با جزئیات کامل
-   - تولید سیگنال شخصی بر اساس تنظیمات کاربر + پیگیری نتیجه
-   - تحلیل پرتفوی: ارزش، سود/زیان، ریسک، همبستگی، VaR، توصیه‌ها
-   ====================================================================== */
+
 (()=>{
 const S=store,PK='radar.pa2',QK='radar.pf2',SK='radar.pasig',CK='radar.pacat';
 const TFL=['15m','1h','4h','1d'];
@@ -4524,10 +4498,7 @@ loadCat();
 })();
 </script>
 <script>
-/* ======================================================================
-   🧰 ابزارهای پیشرفتهٔ تحلیل شخصی (افزونه، بدون دست‌زدن به کد قبلی)
-   واگرایی · الگوی کندلی · اسکنر فشردگی نوسان · تقویم اقتصادی · ژورنال معاملات
-   ====================================================================== */
+
 (()=>{
 const XK='radar.px1';
 const TFS=['15m','1h','4h','1d'];
@@ -8000,7 +7971,7 @@ async function fill(first){var b=$('cmb');if(!b||!ME)return;
   else if(tab==='me'){setf('me','');var m0=ME;ME=null;await me();ME=ME||m0;var cp=await api('/rest/v1/coupons?select=code,percent,expires_at&order=id.desc').catch(function(){return[]}),ib=await api('/rest/v1/inbox?select=body,created_at&order=id.desc&limit=10').catch(function(){return[]}),sb=ME.sub_until&&new Date(ME.sub_until)>new Date(),rc=await api('/rest/v1/receipts?select=*&user_id=eq.'+ME.id+'&order=id.desc&limit=1').catch(function(){return null});
    h='<div class="cmp"><div class="cmt2"><b>'+esc(ME.display_name||ME.username)+'</b><br><small dir="ltr">ID: '+esc(ME.username)+'</small><br>⭐ '+fa(ME.points)+' امتیاز<div class="cmn">'+(sb?'🔖 اشتراک فعال تا '+dt(ME.sub_until):'بدون اشتراک')+'</div><div class="cmn">هر روز ۱۰ امتیاز رایگان می‌گیری؛ بعداً در بخش‌های پولی قابل استفاده است.</div></div></div><button class="cmx" data-a="claim">دریافت ۱۰ امتیاز امروز</button>'+(rc!==null?rcard(rc[0]||null,sb):'')
    +(ib.length?'<b class="cmn">📩 پیام‌های مدیر</b>'+ib.map(function(x){return'<div class="cmp"><div class="cmt2">'+esc(x.body)+'<div class="cmn">'+dt(x.created_at)+'</div></div></div>'}).join(''):'')
-   +'<div class="cmp"><div class="cmt2">کد دعوت تو: <b dir="ltr">'+esc(ME.ref_code||'—')+'</b><div class="cmn">هر دوستی که با این کد ثبت‌نام کند، ۲۰ امتیاز برای هر دو.</div></div></div><button class="cmx" data-a="share">اشتراک‌گذاری کد دعوت</button><div class="cmp"><div class="cmt2"><b>👤 نام کاربری</b><input id="cmnm" maxlength="24" placeholder="اسم دلخواهت (اختیاری)" value="'+esc(ME.display_name||'')+'"><button class="cmx cmwide" data-a="pfname">ذخیره نام</button></div></div><button class="cmk" data-a="prof">🔑 پروفایل، کلید بازیابی و ورود مدیر</button><button class="cmx" data-a="push">🔔 فعال‌سازی اعلان روی این گوشی</button>'
+   +'<div class="cmp"><div class="cmt2">کد دعوت تو: <b dir="ltr">'+esc(ME.ref_code||'—')+'</b><div class="cmn">هر دوستی که با این کد ثبت‌نام کند، ۲۰ امتیاز برای هر دو.</div></div></div><button class="cmx" data-a="share">اشتراک‌گذاری کد دعوت</button><button class="cmx" data-a="push">🔔 فعال‌سازی اعلان روی این گوشی</button>'
    +(cp.length?'<b class="cmn">کدهای تخفیف تو</b>'+cp.map(function(c){return'<div class="cmp"><div class="cmt2"><b dir="ltr">'+esc(c.code)+'</b> · '+fa(c.percent)+'٪ تخفیف'+(c.expires_at?'<div class="cmn">اعتبار تا '+dt(c.expires_at)+'</div>':'')+'</div></div>'}).join(''):'')+'<p id="cme" class="cme"></p>'+(ME.role==='admin'?'<button class="cmk" data-a="out">خروج از حساب مدیر</button>':'')}
   else if(tab==='ad'){setf('ad','');var s=await adminStats(),rs=await api('/rest/v1/rpc/admin_receipt_stats',{m:'POST',b:{}}).catch(function(){return null});RP=rs?(+rs.pending||0):0;
    h='<div class="cmq"><div><b>'+fa(s.total)+'</b>کل کاربران</div><div><b>'+fa(s.today)+'</b>فعال ۲۴ ساعت</div><div><b>'+fa(s.online)+'</b>آنلاین</div><div><b>'+fa(STL.length)+'</b>استوری فعال</div></div><button class="cmx cmwide cmlg" data-a="legacy">⚙️ پنل مدیریت اپ<small>متن‌ها، پرداخت، بخش‌های پولی</small></button><div class="cmtabs cmsec">'+[['rc','🧾 فیش‌ها'+(RP?' <b class="rcn">'+fa(RP)+'</b>':'')],['us','👥 کاربران'],['ac','📈 فعالیت کل'],['st','🎞 استوری'],['cp','🎟 تخفیف']].map(function(t){return'<button data-a="at" data-t="'+t[0]+'" class="'+(t[0]===AT?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
@@ -8164,16 +8135,8 @@ function vpnShow(err){return;if(!err&&sessionStorage.getItem('rc_vpn'))return;va
   d.querySelector('button').onclick=function(){try{sessionStorage.setItem('rc_vpn','1')}catch(e){}d.remove()}}
  if(err){d.dataset.err='1';d.querySelector('small').textContent='اتصال به سرور برقرار نشد. فیلترشکن را روشن کن؛ خودکار دوباره تلاش می‌کنیم.'}}
 
-function pfBtn(){window.__rcRef=ME&&ME.ref_code||'';var n=(ME&&ME.display_name)||'',b=$('rcPfBtn');
- if(!b){var h=document.querySelector('header.top');b=document.createElement('button');b.id='rcPfBtn';b.type='button';b.className='btn xs';b.setAttribute('aria-label','پروفایل');b.onclick=pfOpen;if(h)h.appendChild(b);else{b.className+=' fix';document.body.appendChild(b)}}
- b.textContent=n?Array.from(n)[0]:'👤';
- var sel=document.querySelector('#rcChat .csel'),u=$('rcUserBar');
- if(sel&&!u){u=document.createElement('button');u.id='rcUserBar';u.type='button';u.onclick=pfOpen;sel.parentNode.insertBefore(u,sel)}
- if(u){u.className=ME&&!n?'need':'';u.innerHTML=!ME?'<i>👤</i><b>پروفایل من</b>':n?'<i>👤</i><b dir="auto">'+esc(n)+'</b><small dir="ltr">'+esc(ME.username||'')+'</small><em>ویرایش</em>':'<i>✏️</i><b>نام کاربری خودت را بزن</b><em>ساخت نام</em>'}}
-var NV=['هنوز اسمی نگذاشته‌ای؛ یک نام کاربری بزن تا با اسم خودت شناخته شوی.','دوست داری با اسم خودت دیده شوی؟ نام کاربری‌ات را همین‌جا بنویس.','یک نام کاربری انتخاب کن؛ چند ثانیه بیشتر وقت نمی‌گیرد و اجباری نیست.','اسم دلخواهت را بگذار تا پروفایلت کامل شود. هر وقت خواستی عوضش کن.'];
-function nudge(){try{var o=$('cm');if(!o||!ME||ME.display_name||ME.role==='admin'||$('cmnudge'))return;var st=JSON.parse(localStorage.getItem('rc_nudge')||'{}'),now=Date.now();if((st.n||0)>=4||now<(st.t||0))return;
- var d=document.createElement('div');d.id='cmnudge';d.className='cmnudge';d.innerHTML='<span>'+NV[Math.floor(Math.random()*NV.length)]+'</span><button data-a="prof">نام بزن</button><button data-a="nx" aria-label="بستن">✕</button>';
- var t=o.querySelector('.cmtabs');if(t)t.insertAdjacentElement('afterend',d);localStorage.setItem('rc_nudge',JSON.stringify({n:(st.n||0)+1,t:now+6*36e5}))}catch(e){}}
+function pfBtn(){window.__rcRef=ME&&ME.ref_code||''}
+function nudge(){}
 var PFN=0,PFT=0,PFADM=0;
 function pfOpen(){PFADM=0;var o=$('rcPf');if(o)o.remove();o=document.createElement('div');o.id='rcPf';document.body.appendChild(o);o.onclick=pfClick;pfDraw('')}
 function pfClose(){var o=$('rcPf');if(o)o.remove()}
@@ -8213,7 +8176,7 @@ var pst=document.createElement('style');pst.textContent='#rcPfBtn{width:36px;hei
 +'#rcChat #rcUserBar.need{background:#f4e51c;border-color:#d8c800;color:#111!important;animation:rcNeed 2.2s ease-in-out 3}#rcChat #rcUserBar.need em{background:#111;color:#f4e51c!important}@keyframes rcNeed{50%{box-shadow:0 0 0 4px rgba(244,229,28,.35)}}'
 +'.cmnudge{display:flex;align-items:center;gap:8px;margin:8px 12px 0;padding:8px 12px;background:#fff7a0;border-radius:14px;font-size:12.5px;line-height:1.8}.cmnudge span{flex:1}.cmnudge button{border:0;border-radius:10px;background:#ebeb00;padding:6px 12px;font-weight:800;cursor:pointer}.cmnudge button[data-a=nx]{background:none;padding:6px}';
 document.head.appendChild(pst);
-bar();live();pfBtn();var pfT=setInterval(function(){pfBtn();if($('rcUserBar'))clearInterval(pfT)},1200);setTimeout(function(){clearInterval(pfT)},30000);aBeat();if(!S)aStart();setTimeout(function(){vpnShow(0)},1200);
+bar();live();pfBtn();if(location.hash==='#admin')setTimeout(function(){pfOpen();PFADM=1},900);aBeat();if(!S)aStart();setTimeout(function(){vpnShow(0)},1200);
 })();
 </script>
 <script id="rcLayoutFix">
